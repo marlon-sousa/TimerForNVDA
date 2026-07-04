@@ -10,6 +10,24 @@
 * markdown (pip kurulumu markdown)
 * msgfmt yardımcı programı. Bunu elde etmenin en kolay yolu, git bash'i kurmak ve komut istemine bash araçlarını dahil etmeyi seçmektir.
 
+### pre-commit
+
+pre-commit kurmanız şiddetle önerilir.
+
+* pip install pre-commit
+* pre-commit install
+
+Bu, pre-commit'i kurar ve hooklarını yapılandırır; böylece her commit yaptığınızda birden fazla kontrol çalışır.
+Bu kontrollerden biri başarısız olursa commit'e izin verilmez.
+
+pre-commit kontrollerini commit yapmadan da istediğiniz zaman "pre-commit run --all-files" komutuyla çalıştırabilirsiniz.
+
+### Flake8
+
+pre-commit hooklarından biri Flake8'tir; bu Python linter'ı, diğer şeylerin yanında, projede tutarlı biçimlendirme ve iyi kodlama uygulamalarını korumaya yardımcı olur.
+
+pre-commit Flake8 hooku, flake8.ini dosyasındaki aynı yapılandırmayı kullanır.
+
 Her şeyi yükledikten sonra, projenin kökünde scons yayınlamak, eklentiyi oluşturmalı ve dokümanlar oluşturmalıdır.
 
 ## çeviriler

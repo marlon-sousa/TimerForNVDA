@@ -10,6 +10,24 @@ Trebat će vam:
 * Markdown (pip install markdown)
 * Msgfmt uslužni program. Najlakši način da ga dobijete je instaliranjem Git Basha i odabirom uključivanja Bash alata u naredbenom retku.
 
+### pre-commit
+
+Preporučuje se da instalirate pre-commit.
+
+* pip install pre-commit
+* pre-commit install
+
+Ovo instalira pre-commit i postavlja njegove hookove tako da se pri svakom commitu izvrši više provjera.
+Ako neka od provjera ne prođe, commit neće biti dopušten.
+
+Provjere pre-commit možete pokrenuti u bilo kojem trenutku, bez commita, naredbom "pre-commit run --all-files".
+
+### Flake8
+
+Jedan od pre-commit hookova je Flake8, Python linter koji, između ostalog, pomaže održati dosljedno formatiranje projekta i dobre prakse kodiranja.
+
+Pre-commit Flake8 hook koristi istu konfiguraciju definiranu u datoteci flake8.ini.
+
 Nakon što sve instalirate, izdavanje scons-a u korijenu projekta trebalo bi izgraditi dodatak i generirati dokumente.
 
 ## Prijevodi

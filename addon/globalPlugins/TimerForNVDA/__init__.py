@@ -36,7 +36,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         except (RuntimeError, AttributeError):
             pass
 
-    @ script(gesture="kb:NVDA+shift+t", description=_("Shows the timer for NVDA settings dialog"))
+    @script(
+        gesture="kb:NVDA+shift+t",
+        description=_("Shows the timer for NVDA settings dialog"),
+    )
     def script_showTimerDialog(self, gesture):
         self.showSettingsDialog()
 
@@ -57,17 +60,26 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             gui.mainFrame.postPopup()
         wx.CallAfter(run)
 
-    @ script(gesture="kb:NVDA+control+shift+s", description=_("Starts or stops timer or stopwatch"))
+    @script(
+        gesture="kb:NVDA+control+shift+s",
+        description=_("Starts or stops timer or stopwatch"),
+    )
     def script_activateTimer(self, gesture):
         if timer.isRunning():
             timer.stop()
         else:
             timer.start()
 
-    @ script(gesture="kb:NVDA+control+shift+p", description=_("Pauses or resumes a running timer or stopwatch"))
+    @script(
+        gesture="kb:NVDA+control+shift+p",
+        description=_("Pauses or resumes a running timer or stopwatch"),
+    )
     def script_toggleTimer(self, gesture):
         timer.toggleOperation()
 
-    @ script(gesture="kb:NVDA+control+shift+r", description=_("Obtains status report from time or stopwatch"))
+    @script(
+        gesture="kb:NVDA+control+shift+r",
+        description=_("Obtains status report from time or stopwatch"),
+    )
     def script_reportStatus(self, gesture):
         ui.message(getStatus())

@@ -11,3 +11,5 @@ addon/doc/**/*.md
 *.nvda-addon
 .vscode
 .sconsign.dblite
+.playwright-mcp/
+test-results/

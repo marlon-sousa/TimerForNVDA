@@ -6,16 +6,10 @@
 
 import addonHandler
 from . import conf
-import core
-from enum import Enum, unique
-import gui
-from logHandler import log
-import locale
 from gui import guiHelper
-from .timer import getStatus, reportWithSound, reportWithSpeech, reportTimeCompletion, timer
+from .timer import getStatus, reportWithSound, reportWithSpeech, timer
 from .types import OperationMode, TimeUnit, getOperationModes, getTimeUnits, TimerEvent
 import string
-import ui
 import wx
 
 addonHandler.initTranslation()
@@ -165,7 +159,7 @@ class TimerDialog(wx.Dialog):
         unitIndex = amountUnits - 1
         timeUnitIndex = self._timeUnitCTRL.GetSelection()
         if unitIndex <= timeUnitIndex:
-            while(True):
+            while True:
                 if not timerValueInUnits[unitIndex]:
                     break
                 if unitIndex > 0 and int(timerValueInUnits[unitIndex]) > 59:
@@ -185,10 +179,10 @@ class TimerDialog(wx.Dialog):
         return OperationMode(self._operationModeCTRL.GetStringSelection()) == OperationMode.TIMER
 
     def _getTimerValueCtrlLabel(self):
-        # the TimerValueCtrl control is created by using NVDA guiHelper.BoxSizerHelper.addLabeledControl function
-        # The problem with this is that BoxSizerHelper does not offer a way of retrieving either a reference for the label or even the id associated with the control
+        # TimerValueCtrl is created by guiHelper.BoxSizerHelper.addLabeledControl.
+        # BoxSizerHelper does not provide a direct way of getting the label.
         # as a result, we can't change label content easily.
-        # what we will do is we will get the TimerValueCtrl previous sibling control that happens to be its label, so we can change its content if needed
+        # We use the previous sibling, which is the label for this control.
         return self._timerValueCtrl.GetPrevSibling()
 
     def _configureTimer(self):
@@ -244,7 +238,11 @@ class TimerDialog(wx.Dialog):
             self._refreshUI()
             if not self._startButton.IsEnabled():
                 self._stopButton.SetFocus()
-            elif not self._stopButton.IsEnabled() and wx.Window.FindFocus() != self._timerValueCtrl and self._operationModeIsTimer():
+            elif (
+                not self._stopButton.IsEnabled()
+                and wx.Window.FindFocus() != self._timerValueCtrl
+                and self._operationModeIsTimer()
+            ):
                 self._startButton.SetFocus()
             return
         if evt["type"] == TimerEvent.PAUSED:
@@ -260,4 +258,7 @@ class TimerDialog(wx.Dialog):
         AMOUNT_OF = _("amount of")
         # Translators: for
         FOR = _("for")
-        return f"{AMOUNT_OF} {self._timeUnitCTRL.GetStringSelection()} {FOR} {self._operationModeCTRL.GetStringSelection()}"
+        return (
+            f"{AMOUNT_OF} {self._timeUnitCTRL.GetStringSelection()} "
+            f"{FOR} {self._operationModeCTRL.GetStringSelection()}"
+        )

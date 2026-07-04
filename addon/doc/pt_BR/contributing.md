@@ -10,6 +10,24 @@ Você vai precisar de:
 * markdown (pip install markdown)
 * comando msgfmt. A maneira mais simples de obtê-lo é instalar o git e, na instalação, escolher a opção para tornar as ferramentas do bash disponíveis para o prompt de comandos
 
+### pre-commit
+
+É fortemente recomendado instalar o pre-commit.
+
+* pip install pre-commit
+* pre-commit install
+
+Isso instala o pre-commit e configura seus hooks para que, sempre que você fizer um commit, várias verificações sejam executadas.
+Se alguma delas falhar, o commit não será permitido.
+
+Você pode executar as verificações do pre-commit a qualquer momento, sem fazer commit, com "pre-commit run --all-files".
+
+### Flake8
+
+Um dos hooks do pre-commit é o Flake8, um linter para Python que, entre outras coisas, ajuda a manter uma formatação consistente no projeto e boas práticas de código.
+
+O hook de Flake8 do pre-commit usa a mesma configuração definida no arquivo flake8.ini.
+
 Uma vez que estes ítems estejam instalados, basta escrever scons na pasta raiz do projeto para gerar o complemento  
 
 ## Contribuindo traduções
