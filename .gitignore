@@ -5,9 +5,12 @@ addon/doc/**/*.md
 *_docHandler.py
 *.html
 *.ini
+!flake8.ini
 *.mo
 *.pot
 *.py[co]
 *.nvda-addon
 .vscode
 .sconsign.dblite
+.playwright-mcp/
+test-results/

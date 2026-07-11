@@ -1,9 +1,9 @@
-# Timer for NVDA 1.6.5
+# Timer for NVDA 1.7.0
 Brings timer and stopwatch functionalities right to NVDA
 
 ## download
 
-Download the [ Simple Timer and stopwatch for NVDA 1.6.5 addon](https://github.com/marlon-sousa/TimerForNVDA/releases/download/1.6.5/TimerForNVDA-1.6.5.nvda-addon)
+Download the [ Simple Timer and stopwatch for NVDA 1.7.0 addon](https://github.com/marlon-sousa/TimerForNVDA/releases/download/1.7.0/TimerForNVDA-1.7.0.nvda-addon)
 
 ## timers and stopwatches
 

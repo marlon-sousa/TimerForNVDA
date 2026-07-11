@@ -10,6 +10,24 @@ You will need:
 * markdown (pip install markdown)
 * msgfmt utility. The easiest way of getting it is by installing git bash and choosing to include bash tools at command prompt
 
+### pre-commit
+
+It is strongly recommended that you install pre-commit.
+
+* pip install pre-commit
+* pre-commit install
+
+This installs pre-commit and configures its hooks so that whenever you perform a commit several checks will apply.
+Should any of them fail, the commit will not be allowed.
+
+You can trigger the pre-commit checks at any time without performing a commit by issuing "pre-commit run --all-files".
+
+### Flake8
+
+One of the pre-commit hooks is Flake8, a Python linter which, among other things, helps to make sure the project has a consistent formatting and that good practices are in place.
+
+The pre-commit Flake8 hook uses the same configuration from `flake8.ini`.
+
 Once you have everything installed, issuing scons at the root of the project should build the addon and generate docs.
 
 ## translations

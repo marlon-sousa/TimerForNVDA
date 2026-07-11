@@ -6,8 +6,6 @@
 
 import addonHandler
 from . import conf
-import core
-from logHandler import log
 import nvwave
 import os
 import threading
@@ -58,7 +56,7 @@ class Timer:
     def unregisterReporter(self, func):
         try:
             self._reporters.remove(func)
-        except:
+        except ValueError:
             pass
 
     def getTimeUnit(self):
@@ -86,8 +84,7 @@ class Timer:
     def _startTimer(self, initialTime=None):
         if self._shouldStart(initialTime):
             self._status = TimerStatus.STARTED
-            # save initialTime if provided
-            # this is useful because if we are starting timer dialogless we will reuse last initial time configured
+            # Save initialTime if provided, so dialogless starts can reuse it.
             if initialTime:
                 self._initialTime = initialTime
             self._currentTime = self._initialTime
@@ -260,9 +257,10 @@ class Timer:
 
 
 beepDurations = {
-    TimeUnit.SECONDS.value: 10,
-    TimeUnit.MINUTES.value: 100,
-    TimeUnit.HOURS.value: 200
+    # Longer beeps improve audibility and feel less abrupt.
+    TimeUnit.SECONDS.value: 60,
+    TimeUnit.MINUTES.value: 260,
+    TimeUnit.HOURS.value: 360
 
 
 }
@@ -355,7 +353,7 @@ def secondsToTime(currentTime, targetTimeUnit, reduceTime=True, formatTime=True)
     resultTimeUnit = targetTimeUnit
     timeUnits = list(TimeUnit)
     currentUnit = currentTime
-    # because currentUnit, at this time, is always in seconds, we process it and its sub units untill we reach the target time unit
+    # currentUnit starts in seconds; process sub units until target unit.
     for timeUnit in timeUnits:
         if timeUnit == targetTimeUnit:
             # target unit won't be converted
@@ -375,7 +373,12 @@ def secondsToTime(currentTime, targetTimeUnit, reduceTime=True, formatTime=True)
     result = ":".join(resultUnits)
 
     if formatTime:
-        result = f"{result} {getSingularTimeUnit(resultTimeUnit) if int(resultUnits[0]) < 2 else resultTimeUnit.value}"
+        time_unit_label = (
+            getSingularTimeUnit(resultTimeUnit)
+            if int(resultUnits[0]) < 2
+            else resultTimeUnit.value
+        )
+        result = f"{result} {time_unit_label}"
     return result
 
 
